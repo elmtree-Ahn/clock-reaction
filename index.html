@@ -110,16 +110,8 @@ main{max-width:1100px;margin:0 auto;padding:16px;width:100%}
 .stage .watch svg{width:40px;height:40px;flex:none;margin:0;border-radius:0}
 #lSvg{max-height:62vh}
 
-/* 청람색 종이 */
-.tools{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
-.tool{display:flex;align-items:center;gap:10px;min-height:80px;padding:8px 22px;border-radius:22px;background:var(--panel2);font-weight:700;font-size:clamp(18px,2.3vw,22px);border:3px solid transparent;word-break:keep-all}
-.tool.on{border-color:var(--lamp);background:var(--lamp-soft);color:var(--lamp)}
-.tool svg{flex:none}
-.paper{position:relative;width:100%;max-width:900px;margin:0 auto;aspect-ratio:1260/890;border-radius:12px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.45)}
-.paper canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-#pWet{touch-action:none;cursor:crosshair}
-.paper .side{position:absolute;top:10px;padding:4px 12px;border-radius:999px;background:rgba(5,8,30,.45);color:rgba(235,238,255,.85);font-weight:700;font-size:clamp(13px,1.7vw,17px);pointer-events:none;white-space:nowrap}
-.paper .mid{position:absolute;top:0;bottom:0;left:50%;border-left:2px dashed rgba(235,238,255,.25);pointer-events:none}
+/* 비타민C 가루 넣기 */
+#vSvg{max-height:52vh;max-width:460px}
 
 /* OX */
 .quiz{max-width:760px;margin:0 auto;text-align:center}
@@ -188,7 +180,7 @@ footer span{white-space:nowrap}
   <button class="tab on" data-h="memorize">외울 문장<span class="star">✓</span></button>
   <button class="tab" data-h="iodine">아이오딘 반응<span class="star">✓</span></button>
   <button class="tab" data-h="landolt">란돌트 시계 반응<span class="star">✓</span></button>
-  <button class="tab" data-h="paper">청람색 종이 그리기<span class="star">✓</span></button>
+  <button class="tab" data-h="powder">비타민C 가루 넣기<span class="star">✓</span></button>
   <button class="tab" data-h="ox">OX 퀴즈<span class="star">✓</span></button>
 </nav>
 
@@ -262,30 +254,23 @@ footer span{white-space:nowrap}
     </div>
   </section>
 
-  <!-- ④ 청람색 종이 그리기 -->
+  <!-- ④ 비타민C 가루 넣기 -->
   <section class="panel" id="p3">
-    <div class="guide"><span class="q">해 보기</span>면봉을 고르고, 청람색 종이 위에 손가락으로 그려 봐요</div>
-    <div class="tools">
-      <button class="tool on" data-tool="vit"><svg width="46" height="22" viewBox="0 0 46 22" aria-hidden="true"><rect x="10" y="9" width="30" height="4" rx="2" fill="#e9e3d2"/><ellipse cx="9" cy="11" rx="8" ry="6" fill="#fff"/><ellipse cx="9" cy="11" rx="8" ry="6" fill="#ffc83d" opacity=".55"/></svg>진한 비타민C 물 면봉</button>
-      <button class="tool" data-tool="water"><svg width="46" height="22" viewBox="0 0 46 22" aria-hidden="true"><rect x="10" y="9" width="30" height="4" rx="2" fill="#e9e3d2"/><ellipse cx="9" cy="11" rx="8" ry="6" fill="#fff"/><ellipse cx="9" cy="11" rx="8" ry="6" fill="#7fb8ff" opacity=".55"/></svg>물 면봉</button>
+    <div class="guide"><span class="q">해 보기</span>물에 소독약을 타고, 비타민C 가루를 넣어 봐요</div>
+    <div class="stage"><svg id="vSvg" viewBox="0 0 460 330" aria-label="물이 든 투명컵"></svg></div>
+    <div class="msg" id="m3">투명한 물이에요. 소독약을 넣어 봐요</div>
+    <div class="row">
+      <button class="big-btn" id="vIod">소독약 3mL 넣고 젓기</button>
+      <button class="big-btn vit" id="vVit" disabled>비타민C 가루 넣고 젓기</button>
+      <button class="big-btn alt" id="vReset">처음부터 ↺</button>
     </div>
-    <div class="paper" id="pBox">
-      <canvas id="pBase" width="1260" height="890"></canvas>
-      <canvas id="pWet" width="1260" height="890" aria-label="청람색 종이 · 손가락으로 그려요"></canvas>
-      <div class="mid"></div>
-      <span class="side" style="left:12px">왼쪽 : 비타민C</span>
-      <span class="side" style="right:12px">오른쪽 : 물</span>
-    </div>
-    <div class="note">청람색 종이 : 묽은 소독약과 녹말물을 발라 말린 종이</div>
-    <div class="msg" id="m3">종이 왼쪽엔 비타민C 면봉, 오른쪽엔 물 면봉으로 그려요</div>
-    <div class="row"><button class="big-btn alt" id="pReset">새 종이 ↺</button></div>
     <div class="rec-wrap">
       <div class="rec-cap">관찰기록 (10쪽)</div>
-      <table class="rec" id="pRec">
-        <thead><tr><th>해 본 것</th><th>종이 색은 어떻게 되었나요?</th></tr></thead>
+      <table class="rec" id="vRec">
+        <thead><tr><th>해 본 것</th><th>물은 무슨 색이 되었나요?</th></tr></thead>
         <tbody>
-          <tr><td>① 진한 비타민C 물을 묻힌 면봉으로 그리기</td><td class="pk"><div class="picks" data-r="0"><button disabled>하얘짐</button><button disabled>더 진해짐</button><button disabled>그대로</button></div></td></tr>
-          <tr><td>② 물만 묻힌 면봉으로 그리기</td><td class="pk"><div class="picks" data-r="1"><button disabled>하얘짐</button><button disabled>더 진해짐</button><button disabled>그대로</button></div></td></tr>
+          <tr><td>① 소독약을 넣었을 때</td><td class="pk"><div class="picks" data-r="0"><button disabled>투명</button><button disabled>갈색</button><button disabled>청람색</button></div></td></tr>
+          <tr><td>② 비타민C 가루를 넣었을 때</td><td class="pk"><div class="picks" data-r="1"><button disabled>투명</button><button disabled>갈색</button><button disabled>청람색</button></div></td></tr>
         </tbody>
       </table>
     </div>
@@ -678,118 +663,84 @@ $('#lVit').onclick = () => {
 $('#lReset').onclick = () => { sfx.pop(); say($('#m2'), '네 컵 모두 밀가루 때문에 뿌연 흰색이에요'); lInit(); };
 lInit();
 
-/* ---------- ④ 청람색 종이 그리기 ---------- */
-const PW = 1260, PH = 890, LIFE = 1800;
-const bx = $('#pBase').getContext('2d'), wx = $('#pWet').getContext('2d');
-let tool = 'vit', pDraw = null, vitLen = 0, waterLen = 0, wetSegs = [], wetRun = false, whiten = [], whitenT = null, pOpen = [false, false], pOk = [false, false], waterWait = false;
-function paperInit() {
-  bx.globalAlpha = 1; bx.fillStyle = '#1d246c'; bx.fillRect(0, 0, PW, PH);
-  let seed = 11; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-  for (let k = 0; k < 80; k++) {
-    const x = rnd() * PW, y = rnd() * PH, r = 60 + rnd() * 170, dark = rnd() < .55;
-    const g = bx.createRadialGradient(x, y, 0, x, y, r);
-    g.addColorStop(0, dark ? 'rgba(9,11,40,.35)' : 'rgba(52,62,160,.25)'); g.addColorStop(1, 'rgba(0,0,0,0)');
-    bx.fillStyle = g; bx.fillRect(x - r, y - r, r * 2, r * 2);
-  }
-  bx.lineCap = 'round';
-  for (let k = 0; k < 26; k++) {
-    const y = rnd() * PH; bx.strokeStyle = rnd() < .5 ? 'rgba(10,12,44,.18)' : 'rgba(60,70,170,.14)'; bx.lineWidth = 20 + rnd() * 40;
-    bx.beginPath(); bx.moveTo(-20, y); bx.bezierCurveTo(PW * .3, y + rnd() * 60 - 30, PW * .7, y + rnd() * 60 - 30, PW + 20, y + rnd() * 40 - 20); bx.stroke();
-  }
-  wetSegs = []; whiten = []; wx.clearRect(0, 0, PW, PH);
+/* ---------- ④ 비타민C 가루 넣기 ---------- */
+const VWATER = '#e3eff9', VBROWN = '#b5702c';
+let vS = {}, vOk = [false, false];
+const vHW = y => 92 - 20 * (y - 90) / 210, VLY = 200;
+const vLiq = `M${230 - vHW(VLY)} ${VLY}L${230 + vHW(VLY)} ${VLY}L302 300Q230 308 158 300Z`;
+function vDraw() {
+  const col = mixc(VWATER, VBROWN, vS.mix);
+  const stick = vS.stick == null ? '' : `<g transform="rotate(${(Math.sin(vS.stick) * 9).toFixed(1)} 230 292)"><rect x="224" y="40" width="12" height="252" rx="6" fill="#dcb27a" stroke="#9a7240" stroke-width="1.5"/></g>`;
+  const drops = vS.drop == null ? '' : [0, 1, 2].map(k => {
+    const y = 70 + ((vS.drop * 3 + k / 3) % 1) * (VLY - 70);
+    return `<circle cx="230" cy="${y.toFixed(1)}" r="6" fill="#8b4a16"/>`;
+  }).join('') + `<rect x="219" y="-6" width="22" height="22" rx="9" fill="#4a5270"/><path d="M224 14h12v38l-4 12h-4l-4-12z" fill="#8b4a16" stroke="#8d95ad" stroke-width="1.5"/>`;
+  const pow = vS.pow == null ? '' : Array.from({ length: 14 }, (_, k) => {
+    const p = vS.pow * 1.6 - k * .04, y = 40 + p * (VLY - 40);
+    return p > 0 && p < 1 ? `<circle cx="${230 + ((k * 37) % 60) - 30}" cy="${y.toFixed(1)}" r="3.4" fill="#fff" stroke="#9aa5ad"/>` : '';
+  }).join('');
+  $('#vSvg').innerHTML = `<rect width="460" height="330" rx="16" fill="#f4f5f9"/>
+  <path d="M138 90L158 300Q230 310 302 300L322 90Z" fill="#ffffff"/>
+  <path d="${vLiq}" fill="${col}"/>
+  <ellipse cx="230" cy="${VLY}" rx="${vHW(VLY).toFixed(1)}" ry="8" fill="${col}" stroke="rgba(255,255,255,.85)" stroke-width="2"/>
+  ${stick}${drops}${pow}
+  <path d="M138 90L158 300Q230 310 302 300L322 90" fill="none" stroke="#8f98b2" stroke-width="4" stroke-linejoin="round"/>
+  <ellipse cx="230" cy="90" rx="92" ry="10" fill="none" stroke="#8f98b2" stroke-width="3"/>`;
 }
-function seg(ctx, a, b, w, color) {
-  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-  if (Math.hypot(b.x - a.x, b.y - a.y) < .5) { ctx.beginPath(); ctx.arc(a.x, a.y, w / 2, 0, Math.PI * 2); ctx.fill(); }
-  else { ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+function vOpen(r) { if (!vOk[r]) $$(`#vRec .picks[data-r="${r}"] button`).forEach(b => { b.disabled = false; }); }
+function vInit() {
+  vS = { mix: 0, stick: null, drop: null, pow: null };
+  $('#vIod').disabled = false; $('#vVit').disabled = true; vDraw();
 }
-function pp(e) { const r = $('#pWet').getBoundingClientRect(); return { x: (e.clientX - r.left) * PW / r.width, y: (e.clientY - r.top) * PH / r.height }; }
-function stroke(a, b, t) {
-  const d = Math.hypot(b.x - a.x, b.y - a.y), now = performance.now();
-  if (t === 'vit') {
-    vitLen += d; seg(bx, a, b, 34, 'rgba(205,212,238,.28)');
-    whiten.push({ a, b, t: now });
-    if (!whitenT) whitenT = setInterval(whitenStep, 90);
-  } else {
-    waterLen += d; wetSegs.push({ a, b, t: now });
-    if (!wetRun) { wetRun = true; requestAnimationFrame(wetLoop); }
-  }
-}
-function whitenStep() {
-  const now = performance.now();
-  while (whiten.length && now - whiten[0].t > 320) {
-    const s = whiten.shift();
-    seg(bx, s.a, s.b, 32, 'rgba(236,239,248,.35)');
-    seg(bx, s.a, s.b, 24, 'rgba(247,248,252,.95)');
-  }
-  if (!whiten.length) { clearInterval(whitenT); whitenT = null; }
-}
-function wetLoop(now) {
-  wx.clearRect(0, 0, PW, PH);
-  wetSegs = wetSegs.filter(s => now - s.t < LIFE);
-  for (const s of wetSegs) {
-    const al = 1 - (now - s.t) / LIFE;
-    seg(wx, s.a, s.b, 30, `rgba(120,150,255,${(.32 * al).toFixed(3)})`);
-    seg(wx, s.a, s.b, 6, `rgba(255,255,255,${(.22 * al).toFixed(3)})`);
-  }
-  if (wetSegs.length || (pDraw && pDraw.tool === 'water')) requestAnimationFrame(wetLoop);
-  else { wetRun = false; wx.clearRect(0, 0, PW, PH); waterDry(); }
-}
-function waterDry() {
-  if (!waterWait) return;
-  waterWait = false;
-  if (!pOpen[1]) {
-    pOpen[1] = true; openRow(1);
-    say($('#m3'), '물 자국이 <b>말랐어요</b><small>물이 지나간 자리는 어떻게 되었나요? 아래 표 ②에서 골라요</small>');
-  }
-}
-function openRow(r) { $$(`.picks[data-r="${r}"] button`).forEach(b => { if (!pOk[r]) b.disabled = false; }); }
-const pw = $('#pWet');
-pw.addEventListener('pointerdown', e => {
-  e.preventDefault(); pw.setPointerCapture(e.pointerId);
-  const p = pp(e); pDraw = { id: e.pointerId, last: p, tool }; stroke(p, p, tool);
-});
-pw.addEventListener('pointermove', e => {
-  if (!pDraw || e.pointerId !== pDraw.id) return;
-  const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
-  for (const ev of (evs.length ? evs : [e])) { const p = pp(ev); stroke(pDraw.last, p, pDraw.tool); pDraw.last = p; }
-});
-function pEnd(e) {
-  if (!pDraw || e.pointerId !== pDraw.id) return;
-  const t = pDraw.tool; pDraw = null;
-  if (t === 'vit' && vitLen > 200 && !pOpen[0]) {
-    pOpen[0] = true;
-    setTimeout(() => { openRow(0); say($('#m3'), '비타민C 물이 지나간 자리를 봐요<small>종이 색은 어떻게 되었나요? 아래 표 ①에서 골라요. 물 면봉으로도 그려 봐요</small>'); }, 500);
-  }
-  if (t === 'water' && waterLen > 200 && !pOpen[1] && !waterWait) {
-    waterWait = true; say($('#m3'), '물 자국이 마를 때까지 <b>지켜봐요…</b>');
-  }
-}
-pw.addEventListener('pointerup', pEnd);
-pw.addEventListener('pointercancel', pEnd);
-$$('.tool').forEach(b => b.onclick = () => { tool = b.dataset.tool; $$('.tool').forEach(x => x.classList.toggle('on', x === b)); sfx.pop(); });
-const PANS = ['하얘짐', '그대로'];
-const PWHY = [
-  { '더 진해짐': '다시 종이를 봐요. 비타민C 물이 지나간 자리는 무슨 색인가요?', '그대로': '다시 종이를 봐요. 비타민C 물이 지나간 자리는 무슨 색인가요?' },
-  { '하얘짐': '물이 지나간 자리를 다시 봐요. 하얘졌나요?', '더 진해짐': '젖은 동안은 조금 달라 보여도, 마르고 나면 어떤가요?' }
-];
-$$('.picks').forEach(row => {
+$('#vIod').onclick = () => {
+  const ref = vS; $('#vIod').disabled = true; sfx.drip();
+  tween(900, p => { ref.drop = p; ref.mix = .35 * p; if (vS === ref) vDraw(); }, () => {
+    ref.drop = null;
+    tween(1300, p => { ref.stick = p * Math.PI * 6; ref.mix = .35 + .65 * p; if (vS === ref) vDraw(); }, () => {
+      ref.stick = null; ref.mix = 1;
+      if (vS !== ref) return;
+      vDraw(); $('#vVit').disabled = false; vOpen(0);
+      say($('#m3'), '물 색이 <b>달라졌어요</b><small>무슨 색인가요? 아래 표 ①에서 골라요. 다음은 비타민C 가루예요</small>');
+    });
+  });
+};
+$('#vVit').onclick = () => {
+  const ref = vS; $('#vVit').disabled = true; sfx.pop();
+  tween(900, p => { ref.pow = p; if (vS === ref) vDraw(); }, () => {
+    ref.pow = null;
+    tween(1500, p => { ref.stick = p * Math.PI * 7; ref.mix = 1 - p; if (vS === ref) vDraw(); }, () => {
+      ref.stick = null; ref.mix = 0;
+      if (vS !== ref) return;
+      vDraw(); vOpen(1);
+      say($('#m3'), '저었더니 물 색이 또 <b>달라졌어요</b><small>무슨 색인가요? 아래 표 ②에서 골라요</small>');
+    });
+  });
+};
+const VANS = ['갈색', '투명'];
+const VWHY = ['소독약만 넣은 물을 떠올려 봐요. 무슨 색이었나요?', '가루를 넣고 저은 물을 다시 봐요. 무슨 색인가요?'];
+$$('#vRec .picks').forEach(row => {
   const r = +row.dataset.r;
   row.querySelectorAll('button').forEach(b => b.onclick = () => {
-    if (pOk[r]) return;
-    if (b.textContent !== PANS[r]) { b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong'); setTimeout(() => b.classList.remove('wrong'), 700); sfx.boing(); say($('#m3'), PWHY[r][b.textContent], 'warn'); return; }
-    pOk[r] = true; row.querySelectorAll('button').forEach(x => { x.disabled = true; x.classList.remove('wrong'); }); b.classList.add('right'); b.disabled = false; sparkleAt(b);
-    if (pOk[0] && pOk[1]) {
-      say($('#m3'), '비타민C 물이 지나간 자리만 <b>하얘졌어요!</b><small>비타민C가 종이 속 아이오딘을 색이 없는 물질로 바꿨어요. 물에는 색을 지우는 물질이 없어요</small>', 'good');
+    if (vOk[r]) return;
+    if (b.textContent !== VANS[r]) {
+      b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong');
+      setTimeout(() => b.classList.remove('wrong'), 700);
+      sfx.boing(); say($('#m3'), VWHY[r], 'warn'); return;
+    }
+    vOk[r] = true;
+    row.querySelectorAll('button').forEach(x => { x.disabled = true; x.classList.remove('wrong'); });
+    b.classList.add('right'); b.disabled = false; sparkleAt(b);
+    if (vOk[0] && vOk[1]) {
+      say($('#m3'), '갈색 물이 다시 <b>투명해졌어요!</b><small>비타민C가 소독약 속 아이오딘을 색이 없는 물질로 바꿨어요</small>', 'good');
       done(3);
     } else {
       sfx.good();
-      say($('#m3'), r === 0 ? '딩동댕! <b>하얘짐</b><small>이제 물 면봉으로도 그려 보고 표 ②를 골라요</small>' : '딩동댕! <b>그대로</b><small>이제 비타민C 면봉으로도 그려 보고 표 ①을 골라요</small>', 'good');
+      say($('#m3'), r === 0 ? '딩동댕! <b>갈색</b><small>녹말이 없어서 아이오딘의 갈색만 보여요. 비타민C 가루도 넣어 봐요</small>' : '딩동댕! <b>투명</b><small>표 ①도 골라요</small>', 'good');
     }
   });
 });
-$('#pReset').onclick = () => { sfx.pop(); paperInit(); vitLen = 0; waterLen = 0; };
-paperInit();
+$('#vReset').onclick = () => { sfx.pop(); say($('#m3'), '투명한 물이에요. 소독약을 넣어 봐요'); vInit(); };
+vInit();
 
 /* ---------- ⑤ OX 퀴즈 (교재 14쪽) ---------- */
 const QS = [
